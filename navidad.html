@@ -2063,6 +2063,9 @@ body.nonavidad #navidad{display:none}
 #nvSwitch button{all:unset;cursor:pointer;padding:9px 14px;color:#fff;background:rgba(1,23,71,.82);backdrop-filter:blur(6px)}
 #nvSwitch button.on{background:linear-gradient(95deg,#b91c1c,#15803d)}
 body.idle #nvSwitch{opacity:0;pointer-events:none}
+/* modo grabación (?grabar=1): sin barra de controles, sin cursor y sin la pantalla final «volver a ver», para grabar el video limpio */
+body.grabar,body.grabar *{cursor:none!important}
+body.grabar #ui,body.grabar #again,body.grabar #again.show{display:none!important}
 @media (prefers-reduced-motion:reduce){#navidad .flota,#navidad .luz,#navidad .brillo{animation:none}}
 </style>
 </head>
@@ -3852,6 +3855,9 @@ requestAnimationFrame(tick);
 /* Espíritu de Navidad: nieve, luces, adornos y saludo. Solo decora; si algo falla, la presentación sigue igual. */
 (function(){try{
   var B=document.body;
+  /* modo grabación: ?grabar=1 → el primer clic (Iniciar presentación) también pone la pantalla completa */
+  if(/[?&]grabar=1/.test(location.search)){B.classList.add("grabar");
+    addEventListener("click",function(){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});},{once:true});}
   var st=document.getElementById("stage"),box=document.getElementById("navidad");if(!st||!box)return;
   /* cable con luces (guirnalda en 9 curvas) */
   var N=9,W=1600,pts=[],COL=["#ff3b3b","#2ecc71","#ffc83d","#4da3ff","#ff8a3d"];
